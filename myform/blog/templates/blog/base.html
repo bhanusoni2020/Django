@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      form.form-example {
+        display: table;
+      }
+
+      div.form-example {
+        display: table-row;
+      }
+
+      label,
+      input {
+        display: table-cell;
+        margin-bottom: 10px;
+      }
+
+      label {
+        padding-right: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <form action="{% url 'blog_list' %}" method="post" class="form-example">
+      {% csrf_token %}
+      <div class="form-example">
+        <label for="name">Enter your name:</label>
+        <input type="text" name="name" id="name" required />
+      </div>
+      <div class="form-example">
+        <label for="email">Enter your email:</label>
+        <input type="email" name="email" id="email" required />
+      </div>
+      <div class="for-example">
+        <input type="submit" value="submit" />
+      </div>
+    </form>
+
+    <h2>Saved entries</h2>
+    <form action="{% url 'delete_selected_students' %}" method="post">
+      {% csrf_token %}
+      <ul>
+        {% for student in students %}
+          <li>
+            <label>
+              <input type="checkbox" name="student_ids" value="{{ student.id }}" />
+              {{ student.name }} — {{ student.email }}
+            </label>
+          </li>
+        {% empty %}
+          <li>No entries saved yet.</li>
+        {% endfor %}
+      </ul>
+      {% if students %}
+        <button type="submit">Delete selected</button>
+      {% endif %}
+    </form>
+  </body>
+</html>
